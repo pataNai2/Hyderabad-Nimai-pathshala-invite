@@ -3,7 +3,6 @@
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-  <!-- A-Frame + MindAR -->
   <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
 </head>
@@ -19,11 +18,7 @@
     <a-assets>
       <img id="bg" src="./bg.jpeg">
       <img id="floor" src="./floor.jpeg">
-      <img id="front" src="./front.jpeg">
-      <img id="right" src="./right.jpeg">
-      <img id="left" src="./left.jpeg">
       <img id="curtain" src="./cartain.png">
-
       <a-asset-item id="model" src="./gurudev.glb"></a-asset-item>
     </a-assets>
 
@@ -33,93 +28,61 @@
     <!-- TARGET -->
     <a-entity mindar-image-target="targetIndex: 0">
 
-      <!-- 🔥 FIX: Rotate whole scene -->
-      <a-entity rotation="-90 0 0">
+      <!-- BG (perfectly covers marker) -->
+      <a-image 
+        src="#bg"
+        position="0 0.01 0"
+        rotation="0 0 0"
+        scale="1 1 1">
+      </a-image>
 
-        <!-- BACKGROUND -->
-        <a-image 
-          src="#bg" 
-          position="0 0 -0.05" 
-          rotation="0 0 0" 
-          scale="1.5 1.5 1.5">
-        </a-image>
+      <!-- FLOOR (horizontal ground) -->
+      <a-image 
+        src="#floor"
+        position="0 -0.5 0.3"
+        rotation="-90 0 0"
+        scale="1.2 1.2 1.2">
+      </a-image>
 
-        <!-- FLOOR -->
-        <a-image 
-          src="#floor" 
-          position="0 -0.2 0.2" 
-          rotation="90 0 0" 
-          scale="1.5 1.5 1.5">
-        </a-image>
+      <!-- CURTAIN (vertical, behind model) -->
+      <a-image 
+        src="#curtain"
+        position="0 0.6 -0.6"
+        rotation="0 0 0"
+        scale="1.8 1.2 1"
+        transparent="true">
+      </a-image>
 
-        <!-- FRONT WALL -->
-        <a-image 
-          src="#front" 
-          position="0 0.6 0.3" 
-          rotation="0 0 0" 
-          scale="1.5 1.5 1.5">
-        </a-image>
+      <!-- TEXT BACKGROUND -->
+      <a-plane
+        position="0 1.05 -0.59"
+        rotation="0 0 0"
+        width="1.8"
+        height="0.3"
+        color="black">
+      </a-plane>
 
-        <!-- RIGHT WALL -->
-        <a-image 
-          src="#right" 
-          position="0.75 0.3 0.3" 
-          rotation="0 -90 0" 
-          scale="1 1 1">
-        </a-image>
+      <!-- TEXT -->
+      <a-text 
+        value="You all are invited"
+        position="0 1.05 -0.58"
+        align="center"
+        color="yellow"
+        width="3"
+        font="https://cdn.aframe.io/fonts/Exo2Bold.fnt">
+      </a-text>
 
-        <!-- LEFT WALL -->
-        <a-image 
-          src="#left" 
-          position="-0.75 0.3 0.3" 
-          rotation="0 90 0" 
-          scale="1 1 1">
-        </a-image>
-
-        <!-- CURTAIN -->
-        <a-image 
-          src="#curtain" 
-          position="0 0.8 0.25" 
-          rotation="0 0 0" 
-          scale="1.5 1.5 1.5"
-          transparent="true">
-        </a-image>
-
-        <!-- 3D MODEL -->
-        <a-entity 
-          gltf-model="#model"
-          position="0 0 0.35"
-          rotation="0 0 0"
-          scale="0.5 0.5 0.5">
-        </a-entity>
-
-        <!-- TEXT -->
-        <a-text 
-          value="You all are invited"
-          position="0 -0.4 0.4"
-          rotation="0 0 0"
-          scale="1.4 1.4 1.4"
-          color="yellow"
-          align="center"
-          width="6"
-          font="https://cdn.aframe.io/fonts/Exo2Bold.fnt">
-        </a-text>
-
-        <!-- LIGHTS -->
-        <a-light 
-          type="directional"
-          position="3 3 3"
-          intensity="1"
-          color="white">
-        </a-light>
-
-        <a-light 
-          type="ambient"
-          intensity="1"
-          color="white">
-        </a-light>
-
+      <!-- 3D MODEL (center, grounded) -->
+      <a-entity 
+        gltf-model="#model"
+        position="0 -0.15 0.1"
+        rotation="0 0 0"
+        scale="0.35 0.35 0.35">
       </a-entity>
+
+      <!-- LIGHTS -->
+      <a-light type="ambient" intensity="1"></a-light>
+      <a-light type="directional" position="3 3 3" intensity="1"></a-light>
 
     </a-entity>
 
